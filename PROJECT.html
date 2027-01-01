@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDICURE</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; color: #24392e; background: white; }
+  h1, h2 { color: #1f5c40; }
+  section { padding: 1.5rem 5%; border-bottom: 1px solid #bfe0ca; }
+  header { text-align: center; background: #eaf6ee; padding: 1.5rem; }
+  img, video, iframe { max-width: 400%; border: 0; }
+  nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #1f5c40; color: white; padding: 0.8rem 5%; }
+  nav a { color: white; text-decoration: none; padding: 0.5rem; }
+  #menu, .links { display: none; }
+  .burger { font-size: 1.6rem; cursor: pointer; user-select: none; }
+  .links { flex-direction: column; width: 100%; }
+  #menu:checked ~ .links { display: flex; }
+  .side { float: right; width: 30%; margin-left: 1rem; }
+  .clear { display: block; clear: both; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .doctors { display: flex; flex-direction: column; justify-content: center; gap: 1rem; margin-bottom: 1rem; }
+  .card {
+    border: 1px solid #bfe0ca;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card h3 { margin: 0.5rem 0; }
+  .card p { margin: 0.5rem 0 1rem; }
+  .btn { display: inline-block; margin: 0.3rem; padding: 0.5rem 1rem; background: #1f5c40; color: white; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+  .add, .btn.done { display: none; }
+  .add:checked + .btn { display: none; }
+  .add:checked ~ .done { display: inline-block; background: #3c8c61; }
+  input, select, textarea { padding: 0.4rem; max-width: 100%; }
+  @media (max-width: 600px) {
+    .side { float: none; width: 100%; margin: 0 0 1rem 0; }
+  }
+  @media (min-width: 601px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .doctors { flex-direction: row; flex-wrap: wrap; }
+    .doctors .card { width: 42%; }
+  }
+  @media (min-width: 1025px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
+    .doctors .card { width: 21%; }
+    .burger { display: none; }
+    .links { display: flex; flex-direction: row; width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <b>MEDICURE</b>
+  <input type="checkbox" id="menu">
+  <label for="menu" class="burger" aria-label="Toggle navigation"></label>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#medicines">Medicines</a>
+    <a href="#labs">Lab Tests</a>
+    <a href="#ambulance">Ambulance</a>
+    <a href="#checkout">Cart</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Care that comes at your doorstep</h1>
+  <p><b>Doctors</b>, <i>Medicines</i> and <u>Lab Tests</u> in one place.</p>
+</header>
+
+<section id="services">
+  <img class="side" src="MEDICURE.png" alt="Clinic">
+  <h2>Our Services</h2>
+  <ol>
+    <li><a href="#doctors">Consultation</a></li>
+    <li><a href="#labs">Lab Test</a></li>
+    <li><a href="#medicines">Medicines</a></li>
+    <li><a href="#ambulance">Ambulance</a></li>
+  </ol>
+  <span class="clear"></span>
+</section>
+
+<section id="doctors">
+  <h2>Our Doctors</h2>
+  <div class="doctors">
+    <div class="card">
+      <div>
+        <h3>Dr. Jatin Kumar</h3>
+        <p>General Physician<br>Mon-Fri, 9 AM - 1 PM</p>
+      </div>
+      <div>
+        <a class="btn" href="#book">Voice call</a>
+        <a class="btn" href="#book">Video call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Dr. Vaishali Verma</h3>
+        <p>Skin Specialist<br>Mon-Sat, 2 PM - 5 PM</p>
+      </div>
+      <div>
+        <a class="btn" href="#book">Voice call</a>
+        <a class="btn" href="#book">Video call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Dr. Chetan Bhatt</h3>
+        <p>Child Specialist<br>Tue-Sat, 10 AM - 2 PM</p>
+      </div>
+      <div>
+        <a class="btn" href="#book">Voice call</a>
+        <a class="btn" href="#book">Video call</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Dr. Vidushi Sharma</h3>
+        <p>Gynaecologist<br>Mon-Fri, 4 PM - 7 PM</p>
+      </div>
+      <div>
+        <a class="btn" href="#book">Voice call</a>
+        <a class="btn" href="#book">Video call</a>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="btn">More</button>
+</section>
+
+<form action="checkout.html" method="post">
+  <section id="medicines">
+    <h2>Medicines and Health Items</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>ORS Sachets</h3>
+          <p>Rs 40</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="ORS Sachets">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Thermometer</h3>
+          <p>Rs 220</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="Thermometer">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Digene Mint Tablets (15 tablets)</h3>
+          <p>Rs 30.10</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="Digene Mint Tablets">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>PCM 500 (Paracetamol 500 mg) 10 tablets</h3>
+          <p>Rs 6.18</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="PCM 500">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+    </div>
+    <button type="button" class="btn">More</button>
+  </section>
+
+  <section id="labs">
+    <h2>Lab Tests at Home</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Blood Count Test</h3>
+          <p>Rs 350</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="Blood Count Test">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Blood Sugar Test</h3>
+          <p>Rs 150</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="Blood Sugar Test">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Urine Routine Test</h3>
+          <p>Rs 150</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="Urine Routine Test">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added </span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Thyroid Test</h3>
+          <p>Rs 550</p>
+        </div>
+        <label>
+          <input type="checkbox" class="add" name="item" value="Thyroid Test">
+          <span class="btn">Add to Cart</span>
+          <span class="btn done">Added</span>
+        </label>
+      </div>
+    </div>
+    <button type="button" class="btn">More</button>
+  </section>
+
+  <section id="checkout">
+    <h2>Cart and Checkout</h2>
+    <p><label>Name: <input type="text" name="name" required></label></p>
+    <p><label>Address: <textarea name="address" required></textarea></label></p>
+    <p><label>Payment: <select name="payment"><option>Cash on Delivery</option><option>UPI</option></select></label></p>
+    <p><label>Details: <input type="text" name="details"></label></p>
+    <button class="btn" type="submit">Place Order</button>
+    <button class="btn" type="reset">Empty Cart</button>
+  </section>
+</form>
+
+<section id="book">
+  <h2>Book a Service</h2>
+  <form>
+    <p><label>Name: <input type="text" name="patient_name" required></label></p>
+    <p><label>Phone: <input type="tel" name="phone" required></label></p>
+    <p><label>Date: <input type="date" name="date" required></label></p>
+    <p><label>Service: <select name="service"><option>Consultation</option><option>Lab Test</option><option>Medicines</option><option>Ambulance</option></select></label></p>
+    <button class="btn" type="submit">Book Now</button>
+    <button class="btn" type="reset">Reset</button>
+  </form>
+</section>
+
+<section id="ambulance">
+  <h2>Emergency Ambulance</h2>
+  <p><b>In emergency, call now on official helpline number. Do not wait for an online form.</b></p>
+  <a class="btn" href="tel:108">Call 108 (Ambulance)</a>
+  <a class="btn" href="tel:102">Call 102 (Pregnancy and child)</a>
+  <a class="btn" href="tel:112">Call 112 (Emergency)</a>
+  <h3>While you wait</h3>
+  <ul>
+    <li>Tell the operator your exact address and a landmark.</li>
+    <li>Keep your phone free.</li>
+    <li>Ask someone to guide the ambulance in.</li>
+  </ul>
+</section>
+
+<section id="tracker">
+  <h2>Daily Health Tracker</h2>
+  <form>
+    <p><label><input type="checkbox"> Drink 6–8 glasses of water</label></p>
+    <p><label><input type="checkbox"> Eat balanced meals</label></p>
+    <p><label><input type="checkbox"> Sleep 7–8 hours</label></p>
+    <p><label><input type="checkbox"> Take prescribed medicines</label></p>
+    <p><label>Temperature (°F): <input type="number" step="0.1" placeholder="98.6"></label></p>
+    <button class="btn" type="reset">Clear</button>
+  </form>
+</section>
+
+<footer style="text-align:center; padding: 1rem;">&copy; 2026 MEDICURE (sample website)</footer>
+</body>
+</html>
